@@ -1,38 +1,132 @@
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  height: 100vh;
+  background: #ffe4ec;
+  overflow: hidden;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  color: red;
+}
+
+.content {
+  position: relative;
+  max-width: 400px;
+  z-index: 10;
+}
+
+.text {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.image {
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.input {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 20px;
+  border: 2px solid #ff4d6d;
+  width: 80%;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.next-button {
+  margin-top: 20px;
+  background: #ff4d6d;
   color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.next-button:hover {
+  background: #e03e5b;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.image {
+  display: block;
+  max-width: 100%;
+  width: 300px;
+  /* largura fixa para consistência */
+  height: auto;
+  /* mantém a proporção original */
+  border-radius: 20px;
+  /* bordas arredondadas */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  /* sombra mais suave */
+  margin: 20px auto;
+  /* centraliza horizontalmente e dá espaçamento vertical */
+  transition: transform 0.3s ease;
+}
+
+.image:hover {
+  transform: scale(1.05);
+  /* leve zoom ao passar o mouse */
+}
+
+.flip-clock {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.flip-card {
+  background: #ff4d6d;
+  border-radius: 10px;
+  width: 60px;
+  height: 80px;
+  perspective: 600px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  line-height: 80px;
+  font-size: 1.5rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flip-card-front {
+  background: #ff4d6d;
+}
+
+.flip-card-back {
+  background: #e03e5b;
+  transform: rotateX(180deg);
 }
