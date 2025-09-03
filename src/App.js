@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart } from "lucide-react";
 import "./App.css";
-
+import musicFile from "./music.mp3";
 // Importando imagens locais
 import foto1 from "./1.png";
 import foto2 from "./2.png";
@@ -41,6 +41,17 @@ function App() {
   const [message, setMessage] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
   const [countdown, setCountdown] = useState("");
+
+  useEffect(() => {
+    const audio = new Audio(musicFile);
+    audio.loop = true; // música em loop
+    audio.volume = 0.5; // volume (0.0 a 1.0)
+    audio.play().catch((err) => console.log("Autoplay não permitido:", err));
+
+    return () => {
+      audio.pause();
+    };
+  }, []);
 
   // Corações subindo
   useEffect(() => {
@@ -87,11 +98,19 @@ function App() {
       setMessage("😂 Boa! Mas ainda não é... acho que deve ser 'amordaminhavida'");
     } else if (username.toLowerCase() === "amordaminhavida") {
       setMessage("😍 Agora sim! Bem-vinda, meu amor ❤️");
+
+      // toca a música após login
+      const audio = new Audio(musicFile);
+      audio.loop = true;
+      audio.volume = 0.5;
+      audio.play().catch((err) => console.log("Erro ao tocar música:", err));
+
       setTimeout(() => setLoggedIn(true), 1500);
     } else {
       setMessage("🤔 Hmm... tente 'gabi'...");
     }
   };
+
 
   const nextSlide = () => {
     if (index < slides.length - 1) {
